@@ -67,6 +67,8 @@ public class DCCommonConfig extends ConfigHandlerImpl {
     public static final ConfigBoolean DisableREIWarning = ofBoolean("禁用REI警告", false, "至少在18.0.796版本仍然每次进服都在弹窗");
     @RequiresMod(ModReference.MiniHud)
     public static final ConfigBoolean AlwaysAssumeServux = ofBoolean("总是假定Servux", false, "在0.41.1中重新进入服务器会使配置关闭");
+    @RequiresMod(ModReference.ClientCommands)
+    public static final ConfigBoolean ClientCommandsPrivilege = ofBoolean("ClientCommands特权", false, "跳过权限检查");
 
 
     // list
@@ -197,7 +199,8 @@ public class DCCommonConfig extends ConfigHandlerImpl {
                 XRayAutoColor,
                 WailaMasaCompat,
                 DisableREIWarning,
-                AlwaysAssumeServux
+                AlwaysAssumeServux,
+                ClientCommandsPrivilege
         );
         Lists = ImmutableList.of(
                 AutoRepeatPlayerList,
