@@ -35,7 +35,7 @@ public abstract class AbstractMassCrafting {
 
     // called as much as possible
     protected void dropAllProduct() {
-        InventoryUtil.dropAllMatching(ItemUtil.predicateIDMeta(selectedRecipe.getResult()));
+        InventoryUtil.dropAllMatching(ItemUtil.predicateIDComponent(selectedRecipe.getResult()));
     }
 
     // Assuming checked
@@ -44,6 +44,6 @@ public abstract class AbstractMassCrafting {
     }
 
     protected boolean checkResultSlot() {
-        return ItemUtil.compareIDMeta(outputSlot.getItem(), result);
+        return ItemUtil.compareIDComponent(outputSlot.getItem(), result);
     }
 }

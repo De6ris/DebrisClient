@@ -54,6 +54,7 @@ public class InventoryConfig extends ConfigHandlerImpl {
     public static final ConfigHotkey ModifierMoveStack = ofHotkey("移动一组:修饰键", "", GUI_RELAXED_CANCEL, "按住时左键会移动当前物品");
     public static final ConfigHotkey ModifierMoveAll = ofHotkey("移动全部:修饰键", "", GUI_RELAXED_CANCEL, "按住时左键会移动当前区域全部\n兼容carpet假人不会乱点按钮");
     public static final ConfigHotkey ModifierClearBundle = ofHotkey("清空收纳袋:修饰键", "", GUI_RELAXED_CANCEL, "");
+    public static final ConfigHotkey ModifierPutAway = ofHotkey("收纳物品:修饰键", "", GUI_RELAXED_CANCEL, "按住时左键会将物品收纳到另一区域");
     public static final ConfigHotkey MyMassCrafting = ofHotkey("我的喷射合成", "", GUI_NO_ORDER, "作为ItemScroller的替代品\n虽然仍然需要安装它才能用(以便读取配方)\n而且需要较高版本");
     public static final ConfigHotkey StoneCutterRecipeView = ofHotkey("展示切石机配方", "A", GUI_RELAXED);
     public static final ConfigHotkey StoreStoneCutterRecipe = ofHotkey("储存切石机配方", "BUTTON_3", GUI_RELAXED_CANCEL);
@@ -112,6 +113,7 @@ public class InventoryConfig extends ConfigHandlerImpl {
                 ModifierMoveSame,
                 ModifierSpreadItem,
                 ModifierClearBundle,
+                ModifierPutAway,
                 SyncContainer
         );
         TOGGLE = ImmutableList.of(

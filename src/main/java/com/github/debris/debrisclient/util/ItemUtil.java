@@ -12,7 +12,7 @@ public class ItemUtil {
         return ItemStack.isSameItem(itemStack, other);
     }
 
-    public static boolean compareIDMeta(ItemStack itemStack, ItemStack other) {
+    public static boolean compareIDComponent(ItemStack itemStack, ItemStack other) {
         return ItemStack.isSameItemSameComponents(itemStack, other);
     }
 
@@ -20,8 +20,8 @@ public class ItemUtil {
         return x -> compareID(x, template);
     }
 
-    public static Predicate<ItemStack> predicateIDMeta(ItemStack template) {
-        return x -> compareIDMeta(x, template);
+    public static Predicate<ItemStack> predicateIDComponent(ItemStack template) {
+        return x -> compareIDComponent(x, template);
     }
 
     public static boolean isFullStack(ItemStack itemStack) {
@@ -30,7 +30,7 @@ public class ItemUtil {
 
     public static boolean canMerge(ItemStack to, ItemStack from) {
         if (isFullStack(to)) return false;
-        return compareIDMeta(to, from);
+        return compareIDComponent(to, from);
     }
 
     public static boolean isShulkerBox(ItemStack itemStack) {

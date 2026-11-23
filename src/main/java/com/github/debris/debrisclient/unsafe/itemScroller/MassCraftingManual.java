@@ -33,7 +33,7 @@ public class MassCraftingManual extends AbstractMassCrafting {
         for (int i = 0; i < inputSlots.size(); i++) {// clear the crafting matrix
             Slot slot = inputSlots.get(i);
             if (slot.hasItem()) {
-                if (ItemUtil.compareIDMeta(slot.getItem(), requiredArray[i]))
+                if (ItemUtil.compareIDComponent(slot.getItem(), requiredArray[i]))
                     continue;// means this is ready for crafting
                 InventoryUtil.quickMove(slot);
                 InventoryUtil.dropStackIfPossible(slot);// if we can not move to inventory, just throw
@@ -77,7 +77,7 @@ public class MassCraftingManual extends AbstractMassCrafting {
             if (requiredItem.isEmpty()) continue;// won't supply empty
             Slot slot = inputSlots.get(i);
             if (slot.hasItem()) continue;// means ready for crafting
-            Optional<Slot> optional = clone.stream().filter(x -> x.hasItem() && ItemUtil.compareIDMeta(x.getItem(), requiredItem)).findFirst();
+            Optional<Slot> optional = clone.stream().filter(x -> x.hasItem() && ItemUtil.compareIDComponent(x.getItem(), requiredItem)).findFirst();
             if (optional.isPresent()) {
                 clone.remove(optional.get());// this slot is valid, then remove it from list
                 continue;

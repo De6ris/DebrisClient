@@ -51,7 +51,7 @@ public class StoneCutterUtil {
         ContextMap contextParameterMap = SlotDisplayContext.fromLevel(Minecraft.getInstance().level);
         for (int i = 0; i < entries.size(); i++) {
             ItemStack recipeResult = entries.get(i).recipe().optionDisplay().resolveForFirstStack(contextParameterMap);
-            if (ItemUtil.compareIDMeta(result, recipeResult)) {
+            if (ItemUtil.compareIDComponent(result, recipeResult)) {
                 container.clickMenuButton(Minecraft.getInstance().player, i);
                 InventoryUtil.clickButton(i);
                 return;// success
@@ -77,13 +77,13 @@ public class StoneCutterUtil {
 
         InventoryTweaks.clearCursor(playerInventory);
 
-        InventoryUtil.dropAllMatching(ItemUtil.predicateIDMeta(result));// first throw those crafting result
+        InventoryUtil.dropAllMatching(ItemUtil.predicateIDComponent(result));// first throw those crafting result
 
         clearInputSlot();
 
         Slot outputSlot = EnumSection.CraftResult.get().getFirstSlot();
 
-        playerInventory.predicateRun(ItemUtil.predicateIDMeta(input), slot -> {
+        playerInventory.predicateRun(ItemUtil.predicateIDComponent(input), slot -> {
             InventoryUtil.quickMove(slot);
             chooseRecipe(result);
             outputAction.accept(outputSlot);

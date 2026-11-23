@@ -108,7 +108,7 @@ public record ContainerSection(List<Slot> slots) {
     }
 
     public Optional<Slot> findItem(ItemStack itemStack) {
-        return this.findItem(ItemUtil.predicateIDMeta(itemStack));
+        return this.findItem(ItemUtil.predicateIDComponent(itemStack));
     }
 
     public Optional<Slot> findItem(Item item) {

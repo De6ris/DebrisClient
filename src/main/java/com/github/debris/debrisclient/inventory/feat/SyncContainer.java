@@ -129,7 +129,7 @@ public class SyncContainer {
             for (Slot slot : from.slots()) {
                 if (!slot.hasItem()) continue;
                 ItemStack stack = slot.getItem();
-                if (!ItemUtil.compareIDMeta(template, stack)) continue;
+                if (!ItemUtil.compareIDComponent(template, stack)) continue;
                 if (stack.getCount() < countToSupply) {// supply part
                     countToSupply -= stack.getCount();
                     InventoryUtil.moveToEmpty(slot, to);

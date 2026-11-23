@@ -27,7 +27,7 @@ public class MassCraftingApi {
 
         InventoryTweaks.clearCursor(playerInventory);
 
-        InventoryUtil.dropAllMatching(ItemUtil.predicateIDMeta(selectedRecipe.getResult()));// first throw those crafting result
+        InventoryUtil.dropAllMatching(ItemUtil.predicateIDComponent(selectedRecipe.getResult()));// first throw those crafting result
 
         InventoryConfig.MassCraftingMode.getEnumValue().create().run();
     }

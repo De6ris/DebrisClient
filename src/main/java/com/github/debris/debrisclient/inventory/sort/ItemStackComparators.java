@@ -49,7 +49,7 @@ public class ItemStackComparators {
     // Assuming no empty stack and non-empty list
     private static boolean isPureItemStackList(List<ItemStack> list) {
         ItemStack first = list.getFirst();
-        Predicate<ItemStack> predicate = ItemUtil.predicateIDMeta(first);
+        Predicate<ItemStack> predicate = ItemUtil.predicateIDComponent(first);
         return list.stream().allMatch(predicate);
     }
 }
