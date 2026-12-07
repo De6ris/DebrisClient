@@ -22,6 +22,7 @@ xray = "7847444"
 commandbutton = "2.5.0"
 xaerominimap="fabric-26.1.2-25.3.12"
 jade="26.3.1+fabric"
+better_xray="9718885"
 
 
 [libraries]
@@ -46,6 +47,7 @@ xray = { group = "curse.maven", name = "advanced-xray-fabric-edition-444663", ve
 commandbutton = { group = "maven.modrinth", name = "command-gui-buttons", version.ref = "commandbutton" }
 xaerominimap = { group = "maven.modrinth", name = "xaeros-minimap", version.ref = "xaerominimap" }
 jade = { group = "maven.modrinth", name = "jade", version.ref = "jade" }
+better_xray = { group = "curse.maven", name = "better-xray-1713176", version.ref = "better_xray" }
 
 [plugins]
 loom = { id = "net.fabricmc.fabric-loom", version.ref = "loom" }

@@ -21,6 +21,7 @@ public class ModReference {
     public static final String JourneyMap = "journeymap";
     public static final String Jei = "jei";
     public static final String Jade = "jade";
+    public static final String BetterXRay = "betterxray";
 
     public static boolean hasMod(String modid) {
         return Platform.hasMod(modid);

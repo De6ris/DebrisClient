@@ -1,18 +1,19 @@
 package com.github.debris.debrisclient.util;
 
-import fi.dy.masa.malilib.hotkeys.KeybindMulti;
-import fi.dy.masa.malilib.util.input.KeyCodes;
+import com.mojang.blaze3d.platform.InputConstants;
+import fi.dy.masa.malilib.gui.GuiBase;
+import fi.dy.masa.malilib.util.input.ScanCodes;
 
 public class InputUtil {
     public static boolean isShiftDown() {
-        return KeybindMulti.isKeyDown(KeyCodes.KEY_LEFT_SHIFT);
+        return GuiBase.isShiftDown();
     }
 
     public static boolean isCtrlDown() {
-        return KeybindMulti.isKeyDown(KeyCodes.KEY_LEFT_CONTROL);
+        return GuiBase.isCtrlDown();
     }
 
     public static boolean isLeftClicking() {
-        return KeybindMulti.isKeyDown(KeyCodes.MOUSE_LEFT);
+        return InputConstants.isKeyDown(ScanCodes.MOUSE_LEFT);
     }
 }

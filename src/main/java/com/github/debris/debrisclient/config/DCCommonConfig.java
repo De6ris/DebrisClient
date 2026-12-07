@@ -59,7 +59,7 @@ public class DCCommonConfig extends ConfigHandlerImpl {
     public static final ConfigColor WorldEditOverlay = ofColor("WorldEdit滤镜", "#30FFFF00", "在WE选区渲染后再加上, 以区分litematica的选区");
     @RequiresMod(value = {ModReference.MiniHud, ModReference.MagicLibMCApi})
     public static final ConfigBoolean InventoryPreviewOnComparator = ofBoolean("物品栏预览于比较器", true);
-    @RequiresMod(ModReference.XRay)
+    @RequiresMod(value = {ModReference.XRay, ModReference.BetterXRay}, matchType = MatchType.ANY)
     public static final ConfigBoolean XRayAutoColor = ofBoolean("XRay自动取色", true);
     @RequiresMod(value = {ModReference.Jade, ModReference.Wthit}, matchType = MatchType.ANY)
     public static final ConfigBoolean WailaMasaCompat = ofBoolean("Waila与Masa兼容", true, "在合适的时机不渲染tooltip\njade, wthit");
