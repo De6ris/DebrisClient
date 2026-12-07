@@ -11,7 +11,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 @Mixin(Screen.class)
 public abstract class ScreenMixin {
     @Inject(method = "extractRenderState", at = @At(value = "RETURN"))
-    private void onDrawScreenPost(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a, CallbackInfo ci) {
-        StoneCutterRecipeRenderer.getInstance().renderStoneCutterRecipe(graphics, mouseX, mouseY);
+    private void onDrawScreenPost(GuiGraphicsExtractor graphics, CallbackInfo ci) {
+        StoneCutterRecipeRenderer.getInstance().renderStoneCutterRecipe(graphics, graphics.mouseX(), graphics.mouseY());
     }
 }

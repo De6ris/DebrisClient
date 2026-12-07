@@ -5,6 +5,7 @@ import com.github.debris.debrisclient.config.api.IConfigTrigger;
 import com.github.debris.debrisclient.feat.EnhanceConfig;
 import com.github.debris.debrisclient.gui.button.ConfigButtonTrigger;
 import fi.dy.masa.malilib.gui.GuiConfigsBase;
+import fi.dy.masa.malilib.gui.button.IButtonActionListener;
 import fi.dy.masa.malilib.gui.widgets.WidgetConfigOption;
 import fi.dy.masa.malilib.gui.widgets.WidgetConfigOptionBase;
 import fi.dy.masa.malilib.gui.widgets.WidgetListConfigOptionsBase;
@@ -26,9 +27,10 @@ public abstract class WidgetConfigOptionMixin extends WidgetConfigOptionBase<Gui
             IKeybind keybind = hotkey.getKeybind();
             IHotkeyCallback callback = ((KeybindMulti) keybind).getCallback();
             if (callback == null) return;
-            this.addButton(new ConfigButtonTrigger(x + DCCommonConfig.TriggerButtonOffset.getIntegerValue(), y), (buttonBase, mouseButton) -> {
+            IButtonActionListener listener = (buttonBase, mouseButton) -> {
                 EnhanceConfig.triggerCallback(mouseButton, callback, keybind);
-            });
+            };
+            this.addButton(new ConfigButtonTrigger(x + DCCommonConfig.TriggerButtonOffset.getIntegerValue(), y), listener);
         }
     }
 

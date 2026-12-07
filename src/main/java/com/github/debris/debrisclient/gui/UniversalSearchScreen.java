@@ -2,8 +2,8 @@ package com.github.debris.debrisclient.gui;
 
 import com.github.debris.debrisclient.feat.ConfigCollector;
 import com.github.debris.debrisclient.util.AccessorUtil;
+import com.github.debris.debrisclient.util.ScreenUtil;
 import fi.dy.masa.malilib.gui.GuiConfigsBase;
-import fi.dy.masa.malilib.gui.widgets.WidgetBase;
 import fi.dy.masa.malilib.gui.widgets.WidgetConfigOption;
 import fi.dy.masa.malilib.gui.widgets.WidgetListConfigOptions;
 import fi.dy.masa.malilib.gui.widgets.WidgetSearchBar;
@@ -41,15 +41,14 @@ public class UniversalSearchScreen extends GuiConfigsBase {
     }
 
     @Override
-    public void extractRenderState(@NonNull GuiGraphicsExtractor drawContext, int mouseX, int mouseY, float partialTicks) {
-        super.extractRenderState(drawContext, mouseX, mouseY, partialTicks);
+    public void extractRenderState(@NonNull GuiGraphicsExtractor drawContext) {
+        super.extractRenderState(drawContext);
         this.renderConfigSource(drawContext);
     }
 
     private void renderConfigSource(GuiGraphicsExtractor drawContext) {
         WidgetListConfigOptions listWidget = this.getListWidget();
-        WidgetBase hoveredWidget = AccessorUtil.getHoveredWidget(listWidget);
-        if (hoveredWidget instanceof WidgetConfigOption widget) {
+        ScreenUtil.getHoveredWidget(listWidget, WidgetConfigOption.class, drawContext.mouseX(), drawContext.mouseY()).ifPresent(widget -> {
             ConfigOptionWrapper wrapper = AccessorUtil.getWrapper(widget);
             ConfigCollector.Source source = ConfigCollector.getSourceMap().get(wrapper);
             if (source != null) {
@@ -60,7 +59,7 @@ public class UniversalSearchScreen extends GuiConfigsBase {
                         .append(Component.literal(source.tab()).withColor(CommonColors.YELLOW));
                 drawContext.text(this.font, text, 20, 35, CommonColors.WHITE, false);
             }
-        }
+        });
     }
 
 }

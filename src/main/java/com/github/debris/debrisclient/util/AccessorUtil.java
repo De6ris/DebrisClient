@@ -13,7 +13,7 @@ import fi.dy.masa.malilib.gui.GuiBase;
 import fi.dy.masa.malilib.gui.GuiConfigsBase;
 import fi.dy.masa.malilib.gui.GuiListBase;
 import fi.dy.masa.malilib.gui.button.ButtonBase;
-import fi.dy.masa.malilib.gui.button.IButtonActionListener;
+import fi.dy.masa.malilib.gui.button.IButtonActionHandler;
 import fi.dy.masa.malilib.gui.widgets.WidgetBase;
 import fi.dy.masa.malilib.gui.widgets.WidgetConfigOption;
 import fi.dy.masa.malilib.gui.widgets.WidgetListBase;
@@ -22,6 +22,7 @@ import net.minecraft.client.ClientRecipeBook;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.components.ChatComponent;
 import net.minecraft.client.gui.components.EditBox;
+import net.minecraft.client.gui.components.inventory.SlotWidget;
 import net.minecraft.client.gui.screens.ChatScreen;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.gui.screens.inventory.AbstractRecipeBookScreen;
@@ -40,8 +41,9 @@ import java.util.List;
 import java.util.Map;
 
 public class AccessorUtil {
-    public static Slot getHoveredSlot(AbstractContainerScreen<?> gui) {
-        return ((IMixinGuiContainer) gui).dc$getHoveredSlot();
+    public static @Nullable Slot getHoveredSlot(AbstractContainerScreen<?> gui) {
+        SlotWidget widget = ((IMixinGuiContainer) gui).dc$getHoveredSlotWidget();
+        return widget == null ? null : widget.slot();
     }
 
     public static int getGuiLeft(AbstractContainerScreen<?> gui) {
@@ -78,11 +80,10 @@ public class AccessorUtil {
     }
 
     public static List<ButtonBase> getButtons(GuiBase gui) {
-        return ((IMixinGuiBase) gui).getButtons();
-    }
-
-    public static WidgetBase getHoveredWidget(GuiBase gui) {
-        return ((IMixinGuiBase) gui).getHoveredWidget();
+        return getWidgets(gui).stream()
+                .filter(ButtonBase.class::isInstance)
+                .map(ButtonBase.class::cast)
+                .toList();
     }
 
     public static List<WidgetBase> getWidgets(GuiBase gui) {
@@ -90,7 +91,7 @@ public class AccessorUtil {
     }
 
     @Nullable
-    public static IButtonActionListener getActionListener(ButtonBase button) {
+    public static IButtonActionHandler getActionListener(ButtonBase button) {
         return ((IMixinButtonBase) button).getActionListener();
     }
 
@@ -103,12 +104,7 @@ public class AccessorUtil {
     }
 
     public static void setAllowKeyboardNavigation(WidgetListBase<?, ?> widget, boolean allow) {
-        ((IMixinWidgetListBase<?, ?>) widget).setAllowKeyboardNavigation(true);
-    }
-
-    @SuppressWarnings("unchecked")
-    public static <TYPE, WIDGET extends WidgetListEntryBase<TYPE>> List<WIDGET> getListWidgets(WidgetListBase<TYPE, WIDGET> widget) {
-        return ((IMixinWidgetListBase<TYPE, WIDGET>) widget).getListWidgets();
+        ((IMixinWidgetListBase) widget).setAllowKeyboardNavigation(allow);
     }
 
     public static void setMoveVector(ClientInput input, Vec2 vec2) {

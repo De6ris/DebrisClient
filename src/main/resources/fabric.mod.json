@@ -34,7 +34,7 @@
   ],
   "depends": {
     "fabricloader": "*",
-    "minecraft": ">=26.3",
+    "minecraft": "=${minecraft_version}",
     "malilib": "*",
     "conditional-mixin": ">=0.6.4",
     "fabric-api": "*"

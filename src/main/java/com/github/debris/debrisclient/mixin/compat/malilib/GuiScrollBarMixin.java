@@ -23,8 +23,10 @@ public abstract class GuiScrollBarMixin {
             at = @At(value = "INVOKE", target = "Lfi/dy/masa/malilib/gui/GuiScrollBar;handleDrag(II)V", remap = false),
             remap = true
     )
-    private void enhance(GuiContext ctx, int mouseX, int mouseY, float partialTicks, int xPosition, int yPosition, int width, int height, int totalHeight, CallbackInfo ci) {
+    private void enhance(GuiContext ctx, int xPosition, int yPosition, int width, int height, int totalHeight, CallbackInfo ci) {
         if (DCCommonConfig.ScrollerEnhance.getBooleanValue()) {// TODO unmatch when list too large
+            int mouseX = ctx.mouseX();
+            int mouseY = ctx.mouseY();
             boolean inRange = mouseX > xPosition && mouseX < xPosition + width && mouseY > yPosition && mouseY < yPosition + height;
             if (inRange && !this.dragging && InputUtil.isLeftClicking()) {
                 float ratio = (float) (mouseY - yPosition) / height;

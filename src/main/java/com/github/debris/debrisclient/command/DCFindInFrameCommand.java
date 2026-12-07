@@ -4,7 +4,6 @@ import com.github.debris.debrisclient.util.ChatUtil;
 import com.mojang.brigadier.Command;
 import com.mojang.brigadier.CommandDispatcher;
 import net.fabricmc.fabric.api.client.command.v2.FabricClientCommandSource;
-import net.minecraft.commands.CommandBuildContext;
 import net.minecraft.commands.arguments.item.ItemInput;
 
 import static dev.xpple.clientarguments.arguments.CItemArgument.getItemStackArgument;
@@ -13,9 +12,9 @@ import static net.fabricmc.fabric.api.client.command.v2.ClientCommands.argument;
 import static net.fabricmc.fabric.api.client.command.v2.ClientCommands.literal;
 
 public class DCFindInFrameCommand {
-    public static void register(CommandDispatcher<FabricClientCommandSource> dispatcher, CommandBuildContext context) {
+    public static void register(CommandDispatcher<FabricClientCommandSource> dispatcher) {
         dispatcher.register(literal(Commands.PREFIX + "find_in_frame")
-                .then(argument("item", itemStack(context))
+                .then(argument("item", itemStack())
                         .executes(ctx -> find(ctx.getSource(), getItemStackArgument(ctx, "item")))
                 )
         );

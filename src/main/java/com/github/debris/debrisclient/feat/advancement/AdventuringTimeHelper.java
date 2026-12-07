@@ -21,7 +21,6 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.biome.Biome;
-import net.minecraft.world.level.biome.BiomeManager;
 import net.minecraft.world.level.chunk.LevelChunk;
 import net.minecraft.world.level.levelgen.Heightmap;
 import org.slf4j.Logger;
@@ -173,14 +172,13 @@ public class AdventuringTimeHelper {
         int startX = chunkPos.getMinBlockX();
         int startZ = chunkPos.getMinBlockZ();
         BlockPos.MutableBlockPos blockPos = new BlockPos.MutableBlockPos();
-        BiomeManager biomeAccess = world.getBiomeManager();
         for (int dx = 0; dx < 16; dx++) {
             for (int dz = 0; dz < 16; dz++) {
                 int x = startX + dx;
                 int z = startZ + dz;
                 int topY = world.getHeight(Heightmap.Types.WORLD_SURFACE, x, z);
                 blockPos.set(x, topY, z);
-                Holder<Biome> registryEntry = biomeAccess.getBiome(blockPos);
+                Holder<Biome> registryEntry = world.getBiome(blockPos);
                 Biome biome = registryEntry.value();
                 if (!pending(biome)) continue;
                 if (glowing(biome)) continue;

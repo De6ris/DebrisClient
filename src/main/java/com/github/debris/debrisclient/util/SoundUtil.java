@@ -6,6 +6,6 @@ import net.minecraft.sounds.SoundEvents;
 
 public class SoundUtil {
     public static void playClickSound(Minecraft client) {
-        client.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1.0F));
+        client.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK));
     }
 }

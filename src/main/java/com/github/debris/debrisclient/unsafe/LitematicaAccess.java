@@ -14,6 +14,7 @@ import fi.dy.masa.litematica.render.OverlayRenderer;
 import fi.dy.masa.litematica.selection.AreaSelection;
 import fi.dy.masa.litematica.selection.Box;
 import fi.dy.masa.malilib.render.RenderUtils;
+import fi.dy.masa.malilib.util.input.InputUtils;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.item.ItemStack;
@@ -68,7 +69,8 @@ public class LitematicaAccess {
     public static ItemStack getHoveredStack(Screen screen) {
         if (screen instanceof GuiMaterialList guiMaterialList) {
             WidgetListMaterialList listWidget = AccessorUtil.getListWidget(guiMaterialList);
-            Optional<WidgetMaterialListEntry> optional = ScreenUtil.getHoveredWidget(listWidget);
+            Optional<WidgetMaterialListEntry> optional = ScreenUtil.getHoveredWidget(listWidget,
+                    WidgetMaterialListEntry.class, InputUtils.getMouseX(), InputUtils.getMouseY());
             if (optional.isPresent()) {
                 MaterialListEntry materialEntry = optional.get().getEntry();
                 if (materialEntry != null) return materialEntry.getStack();

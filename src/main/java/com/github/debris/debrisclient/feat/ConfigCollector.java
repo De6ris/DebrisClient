@@ -9,7 +9,7 @@ import com.google.common.collect.ImmutableList;
 import fi.dy.masa.malilib.gui.GuiBase;
 import fi.dy.masa.malilib.gui.GuiConfigsBase;
 import fi.dy.masa.malilib.gui.button.ButtonBase;
-import fi.dy.masa.malilib.gui.button.IButtonActionListener;
+import fi.dy.masa.malilib.gui.button.IButtonActionHandler;
 import fi.dy.masa.malilib.registry.Registry;
 import fi.dy.masa.malilib.util.data.ModInfo;
 import org.apache.logging.log4j.LogManager;
@@ -85,10 +85,10 @@ public class ConfigCollector {
         gui.initGui();//add buttons
 
         for (ButtonBase button : filterButtons(mod, gui, AccessorUtil.getButtons(gui))) {
-            IButtonActionListener listener = AccessorUtil.getActionListener(button);
+            IButtonActionHandler listener = AccessorUtil.getActionListener(button);
             if (listener == null) continue;
 
-            listener.actionPerformedWithButton(button, 0);// switch to this tab
+            listener.handleAction(button, 0);// switch to this tab
             List<GuiConfigsBase.ConfigOptionWrapper> configs = gui.getConfigs();
             if (configs.isEmpty()) continue;
 

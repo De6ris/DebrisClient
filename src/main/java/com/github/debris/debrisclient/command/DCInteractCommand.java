@@ -6,7 +6,7 @@ import com.github.debris.debrisclient.feat.interactor.InteractionFactory;
 import com.mojang.brigadier.Command;
 import com.mojang.brigadier.CommandDispatcher;
 import dev.xpple.clientarguments.arguments.CEntityArgument;
-import dev.xpple.clientarguments.arguments.CEnumArgument;
+import dev.xpple.clientarguments.arguments.CStringRepresentableArgument;
 import net.fabricmc.fabric.api.client.command.v2.FabricClientCommandSource;
 import net.minecraft.world.entity.Entity;
 
@@ -25,9 +25,9 @@ public class DCInteractCommand {
                                     BlockInteractor.INSTANCE.clearAndInform();
                                     return Command.SINGLE_SUCCESS;
                                 }))
-                        .then(argument("predicate", CEnumArgument.enumArg(InteractionFactory.BlockPredicate.class))
+                        .then(argument("predicate", CStringRepresentableArgument.enumArg(InteractionFactory.BlockPredicate.class))
                                 .executes(ctx ->
-                                        addBlockTask(ctx.getSource(), CEnumArgument.getEnum(ctx, "predicate")))
+                                        addBlockTask(ctx.getSource(), ctx.getArgument("predicate", InteractionFactory.BlockPredicate.class)))
                         )
                 )
                 .then(literal("entity")

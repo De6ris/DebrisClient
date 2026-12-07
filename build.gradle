@@ -64,7 +64,7 @@ dependencies {
 
     compileOnly "curse.maven:roughly-enough-items-${project.rei_projectid}:${project.rei_fileid}"
     compileOnly "curse.maven:worldedit-${project.worldedit_projectid}:${project.worldedit_fileid}"
-    compileOnly "curse.maven:wthit-${project.wthit_projectid}:${project.wthit_fileid}"
+    compileOnly libs.wthit
 //    compileOnly "curse.maven:carpet-${project.carpet_projectid}:${project.carpet_fileid}"
     compileOnly libs.jei
     compileOnly libs.xray
@@ -80,15 +80,13 @@ dependencies {
 }
 
 processResources {
+    def minecraftVersion = libs.versions.minecraft.get().replace('-rc-', '-rc.')
     inputs.property "version", project.mod_version
-    inputs.property "minecraft_version", libs.versions.minecraft.get()
-    inputs.property "loader_version", libs.versions.fabric.loader.get()
+    inputs.property "minecraft_version", minecraftVersion
     filteringCharset "UTF-8"
 
     filesMatching("fabric.mod.json") {
-        expand "version": project.mod_version,
-                "minecraft_version": libs.versions.minecraft.get(),
-                "loader_version": libs.versions.fabric.loader.get()
+        expand "version": project.mod_version, "minecraft_version": minecraftVersion
     }
 }
 

@@ -15,7 +15,7 @@ public enum HeartType {
     NORMAL(Hud.HeartType.NORMAL),
     ABSORBING(Hud.HeartType.ABSORBING),
     CONTAINER(Hud.HeartType.CONTAINER),
-    POISONED(Hud.HeartType.POISIONED),
+    POISONED(Hud.HeartType.POISONED),
     WITHERED(Hud.HeartType.WITHERED),
     FROZEN(Hud.HeartType.FROZEN),
     ;

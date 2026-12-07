@@ -23,12 +23,12 @@ public class Commands {
             DCInteractCommand.register(dispatcher);
             DCSpectateCommand.register(dispatcher);
             DCTeleportCommand.register(dispatcher);
-            DCWhereIsItCommand.register(dispatcher, context);
+            DCWhereIsItCommand.register(dispatcher);
             DCItemBotMappingCommand.register(dispatcher);
         }
 
-        if (ModReference.hasMod(ModReference.ClientCommands)) {
-            DCFindInFrameCommand.register(dispatcher, context);
+        if (ModReference.hasMod(ModReference.ClientCommands) && ModReference.hasMod(ModReference.ClientArguments)) {
+            DCFindInFrameCommand.register(dispatcher);
         }
     }
 }

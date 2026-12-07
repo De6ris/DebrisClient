@@ -11,7 +11,7 @@ import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.brigadier.suggestion.SuggestionProvider;
 import fi.dy.masa.malilib.config.options.ConfigStringList;
 import net.fabricmc.fabric.api.client.command.v2.FabricClientCommandSource;
-import net.minecraft.commands.SharedSuggestionProvider;
+import net.minecraft.commands.suggestions.SuggestionContext;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
@@ -112,7 +112,7 @@ public class DCListCommand {
         return of(name, list)
                 .argumentName(registry.key().identifier().getPath())
                 .addSuggestion((ctx, builder) ->
-                        SharedSuggestionProvider.suggestResource(registry.keySet(), builder));
+                        SuggestionContext.suggestResource(registry.keySet(), builder));
     }
 
     private static class Builder {

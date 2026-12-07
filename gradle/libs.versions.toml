@@ -1,27 +1,29 @@
 [versions]
-loom = "1.17-SNAPSHOT"
+loom = "1.19.7"
 
-minecraft = "26.3"
+minecraft = "26.4-rc-1"
 
-fabric_loader = "0.19.5"
-fabric_api = "0.161.0+26.3"
+fabric_loader = "0.20.1"
+fabric_api = "0.169.1+26.4"
 
-malilib = "26.3-0.30.1"
-itemscroller = "26.3-0.33.0"
-tweakeroo = "26.3-0.30.0"
-litematica = "26.3-0.29.0"
-minihud = "26.3-0.41.1"
+# Upstream 26.4-rc-1 builds from DEV/26.4, pinned to JitPack commits.
+malilib = "65ff115ea8"
+itemscroller = "b8de5cc5e0"
+tweakeroo = "2f53eaa463"
+litematica = "75321ff5c7"
+minihud = "538ebb0b22"
 
-conditionalmixin = "0.6.4"
-modmenu = "21.0.0-alpha.1"
-clientarguments = "1.14.0"
+conditionalmixin = "0.6.5"
+modmenu = "22.0.0-beta.2"
+clientarguments = "1.15.1"
 libgui = "18.0.1+26.3-rc-2"
 jei = "31.6.0.25"
 
 xray = "7847444"
 commandbutton = "2.5.0"
 xaerominimap="fabric-26.1.2-25.3.12"
-jade="26.3.1+fabric"
+jade="26.4.0+fabric"
+wthit = "fabric-22.1.0"
 better_xray="9718885"
 
 
@@ -47,6 +49,7 @@ xray = { group = "curse.maven", name = "advanced-xray-fabric-edition-444663", ve
 commandbutton = { group = "maven.modrinth", name = "command-gui-buttons", version.ref = "commandbutton" }
 xaerominimap = { group = "maven.modrinth", name = "xaeros-minimap", version.ref = "xaerominimap" }
 jade = { group = "maven.modrinth", name = "jade", version.ref = "jade" }
+wthit = { group = "maven.modrinth", name = "wthit", version.ref = "wthit" }
 better_xray = { group = "curse.maven", name = "better-xray-1713176", version.ref = "better_xray" }
 
 [plugins]

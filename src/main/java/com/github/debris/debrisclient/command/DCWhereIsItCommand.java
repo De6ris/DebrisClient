@@ -4,7 +4,6 @@ import com.github.debris.debrisclient.util.StringUtil;
 import com.mojang.brigadier.Command;
 import com.mojang.brigadier.CommandDispatcher;
 import net.fabricmc.fabric.api.client.command.v2.FabricClientCommandSource;
-import net.minecraft.commands.CommandBuildContext;
 import net.minecraft.commands.arguments.item.ItemInput;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.Item;
@@ -20,11 +19,11 @@ import static net.fabricmc.fabric.api.client.command.v2.ClientCommands.argument;
 import static net.fabricmc.fabric.api.client.command.v2.ClientCommands.literal;
 
 public class DCWhereIsItCommand {
-    public static void register(CommandDispatcher<FabricClientCommandSource> dispatcher, CommandBuildContext context) {
+    public static void register(CommandDispatcher<FabricClientCommandSource> dispatcher) {
         dispatcher.register(literal(Commands.PREFIX + "where_is_it")
                 .then(
                         literal("add")
-                                .then(argument("item", itemStack(context))
+                                .then(argument("item", itemStack())
                                         .executes(ctx ->
                                                 find(ctx.getSource(), getItemStackArgument(ctx, "item")))
                                 )

@@ -6,7 +6,7 @@ import com.mojang.brigadier.Command;
 import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.arguments.StringArgumentType;
 import net.fabricmc.fabric.api.client.command.v2.FabricClientCommandSource;
-import net.minecraft.commands.SharedSuggestionProvider;
+import net.minecraft.commands.suggestions.SuggestionContext;
 import net.minecraft.world.item.ItemStack;
 
 import static net.fabricmc.fabric.api.client.command.v2.ClientCommands.argument;
@@ -22,12 +22,12 @@ public class DCItemBotMappingCommand {
                                                 argument("key", StringArgumentType.string())
                                                         .suggests((ctx, builder) -> {
                                                             ItemStack stack = ctx.getSource().getPlayer().getMainHandItem();
-                                                            return SharedSuggestionProvider.suggest(ItemBotMapping.suggestKey(stack), builder);
+                                                            return SuggestionContext.suggest(ItemBotMapping.suggestKey(stack), builder);
                                                         }).then(
                                                                 argument("name", StringArgumentType.string())
                                                                         .suggests((ctx, builder) -> {
                                                                             String string = StringArgumentType.getString(ctx, "key");
-                                                                            return SharedSuggestionProvider.suggest(ItemBotMapping.suggestName(string), builder);
+                                                                            return SuggestionContext.suggest(ItemBotMapping.suggestName(string), builder);
                                                                         }).executes(
                                                                                 ctx -> add(
                                                                                         ctx.getSource(),

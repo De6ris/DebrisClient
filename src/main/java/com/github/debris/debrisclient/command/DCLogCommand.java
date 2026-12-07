@@ -10,7 +10,7 @@ import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.builder.RequiredArgumentBuilder;
 import com.mojang.brigadier.context.CommandContext;
 import net.fabricmc.fabric.api.client.command.v2.FabricClientCommandSource;
-import net.minecraft.commands.SharedSuggestionProvider;
+import net.minecraft.commands.suggestions.SuggestionContext;
 import net.minecraft.network.chat.*;
 
 import java.util.Collection;
@@ -55,7 +55,7 @@ public class DCLogCommand {
         return argument("option", StringArgumentType.word())
                 .suggests(
                         (ctx, builder)
-                                -> SharedSuggestionProvider.suggest(
+                                -> SuggestionContext.suggest(
                                 suggestOptionName(category(ctx)),
                                 builder
                         )
@@ -63,7 +63,7 @@ public class DCLogCommand {
                 .then(
                         argument("value", StringArgumentType.word())
                                 .suggests((ctx, builder)
-                                        -> SharedSuggestionProvider.suggest(suggestOptionValue(category(ctx), option(ctx)), builder))
+                                        -> SuggestionContext.suggest(suggestOptionValue(category(ctx), option(ctx)), builder))
                                 .executes(
                                         ctx -> setOption(
                                                 ctx.getSource(),

@@ -5,7 +5,8 @@ import com.mojang.brigadier.builder.RequiredArgumentBuilder;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.suggestion.SuggestionProvider;
 import net.fabricmc.fabric.api.client.command.v2.FabricClientCommandSource;
-import net.minecraft.commands.SharedSuggestionProvider;
+import net.minecraft.client.multiplayer.ClientPacketListener;
+import net.minecraft.commands.suggestions.SuggestionContext;
 import net.minecraft.core.Holder;
 import net.minecraft.core.Registry;
 import net.minecraft.resources.ResourceKey;
@@ -21,7 +22,7 @@ import java.util.stream.Stream;
 public class CommandFactory {
     public static final SuggestionProvider<FabricClientCommandSource> PLAYER_SUGGESTION =
             (ctx, builder) ->
-                    SharedSuggestionProvider.suggest(getPlayerSuggestions(ctx.getSource()).stream(), builder);
+                    SuggestionContext.suggest(getPlayerSuggestions(ctx.getSource()), builder);
 
     public static <T> RequiredArgumentBuilder<FabricClientCommandSource, ?> ofRegistryKey(
             ResourceKey<Registry<T>> registryKey,
@@ -40,7 +41,10 @@ public class CommandFactory {
 
     public static Collection<String> getPlayerSuggestions(FabricClientCommandSource source) {
         Set<String> players = new LinkedHashSet<>(List.of("Steve", "Alex"));
-        players.addAll(source.getOnlinePlayerNames());
+        ClientPacketListener connection = source.getClient().getConnection();
+        if (connection != null) {
+            connection.getOnlinePlayers().forEach(player -> players.add(player.getProfile().name()));
+        }
         return players;
     }
 
@@ -51,14 +55,14 @@ public class CommandFactory {
         return (
                 ctx,
                 builder
-        ) -> SharedSuggestionProvider.suggest(candidates, builder);
+        ) -> SuggestionContext.suggest(candidates, builder);
     }
 
     public static SuggestionProvider<FabricClientCommandSource> suggestMatching(Supplier<Stream<String>> candidates) {
         return (
                 ctx,
                 builder
-        ) -> SharedSuggestionProvider.suggest(candidates.get(), builder);
+        ) -> SuggestionContext.suggest(candidates.get(), builder);
     }
 
 }
